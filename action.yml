@@ -39,7 +39,8 @@ inputs:
 runs:
   using: composite
   steps:
-    - shell: sh
+    - name: Git checkout
+      shell: sh
       run: '. "${GITHUB_ACTION_PATH}/main.sh"'
       env:
         REPO: ${{ inputs.repo }}
