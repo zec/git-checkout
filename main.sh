@@ -38,13 +38,13 @@ then
   fi
 fi
 
-echo "${CHECKOUT_DIR} ${REPO}"
+echo "#[1;92m${CHECKOUT_DIR}#[0m #[1;91m${REPO}#[0m" | tr '#' '\033'
 
 echo '::group::Git version installed'
 git --version
 echo '::endgroup::'
 
-echo '::group::Environment #[1mvar#[0miables' | tr '#' '\033'
+echo '::group::Environment variables'
 env | sort
 echo '::endgroup::'
 
