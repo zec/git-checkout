@@ -11,8 +11,10 @@ matches() {
 # Make CHECKOUT_DIR an absolute path if it isn't already:
 if ! matches "$CHECKOUT_DIR" '^/'
 then
-  CHECKOUT_DIR="$(pwd)/$CHECKOUT_DIR"
+  CHECKOUT_DIR="$(pwd)/${CHECKOUT_DIR}"
 fi
+# Remove trailing slashes:
+CHECKOUT_DIR="$(echo "$CHECKOUT_DIR" | sed -e 's:\(//*\)$::')"
 
 # Handle things specially if $REPO is in user/repository form:
 if matches "$REPO" '^[^/:]+/[^/:]+$'
