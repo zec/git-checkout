@@ -62,7 +62,7 @@ export GIT_CONFIG_GLOBAL
 git config --global --add safe.directory "$CHECKOUT_DIR"
 
 # Use $TOKEN as the authentication for all requests on this server:
-git config set --global --url="$SERVER_URL" http.extraHeader "Authorization: Bearer ${TOKEN}"
+git config set --global "http.${SERVER_URL}.extraHeader" "Authorization: Bearer ${TOKEN}"
 
 echo '::group::$GIT_CONFIG_GLOBAL contents'
 cat "$GIT_CONFIG_GLOBAL"
