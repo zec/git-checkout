@@ -60,7 +60,7 @@ export GIT_CONFIG_GLOBAL
 git config --global --add safe.directory "$CHECKOUT_DIR"
 
 # Use $TOKEN as the authentication for all requests on this server:
-#git config set --global "http.${SERVER_URL}.extraHeader" "Authorization: Bearer ${TOKEN}"
+git config set --global "http.${SERVER_URL}.extraHeader" "Authorization: Basic $(printf "x-access-token:%s" "$TOKEN" | base64 -w 0)"
 # We're OK with the checkout being in a detached HEAD state:
 git config set --global advice.detachedHead false
 
