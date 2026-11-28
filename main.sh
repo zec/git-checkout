@@ -34,7 +34,7 @@ then
   fi
 
   # Default to the workflow token:
-  if test '' == "$TOKEN"
+  if [ '' = "$TOKEN" ]
   then
     TOKEN="$WORKFLOW_TOKEN"
   fi
