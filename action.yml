@@ -42,7 +42,7 @@ runs:
     - shell: sh
       run: '. "${GITHUB_ACTION_PATH}/main.sh"'
       env:
-        REPO: ${{ inputs.repository }}
+        REPO: ${{ inputs.repo }}
         REV: ${{ inputs.rev }}
         TOKEN: ${{ inputs.token }}
         CHECKOUT_DIR: ${{ inputs.directory }}
