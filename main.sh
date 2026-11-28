@@ -4,6 +4,8 @@
 # Copyright (c) 2026 Zachary Catlin and contributors.
 # SPDX-License-Identifier: MIT
 
+set +e
+
 matches() {
     echo "$1" | egrep -q "$2" ;
 }
@@ -32,7 +34,7 @@ then
   fi
 
   # Default to the workflow token:
-  if [ '' == "$TOKEN" ]
+  if test '' == "$TOKEN"
   then
     TOKEN="$WORKFLOW_TOKEN"
   fi
