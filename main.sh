@@ -64,13 +64,14 @@ git config set --global "http.${SERVER_URL}.extraHeader" "Authorization: Bearer 
 # We're OK with the checkout being in a detached HEAD state:
 git config set --global advice.detachedHead false
 
+echo '::group::.gitconfig contents'
+cat "$GIT_CONFIG_GLOBAL"
+echo '::endgroup::'
+
 set +e
 
 # Do the actual checkout:
 printf '::group::Running \033[1mgit clone --depth=1 --revision=%s "%s" "%s"\033[0m\n' "$REV" "$REPO" "$CHECKOUT_DIR"
-echo '::group::.gitconfig contents'
-cat "$GIT_CONFIG_GLOBAL"
-echo '::endgroup::'
 git clone --depth=1 --revision="$REV" "$REPO" "$CHECKOUT_DIR" 2>&1
 GIT_EXIT_CODE=$?
 echo '::endgroup::'
