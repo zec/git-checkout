@@ -79,8 +79,8 @@ echo '::endgroup::'
 rm -f "$GIT_CONFIG_GLOBAL"
 
 if [ 0 = "$GIT_EXIT_CODE" ]
-  printf '\033[1;92mCheckout successful.\033[0m\n'
 then
+  printf '\033[1;92mCheckout successful.\033[0m\n'
 else
   printf '\033[1;91mCheckout failed; `git clone` exited with code %d\033[0m\n' "$GIT_EXIT_CODE"
 fi
