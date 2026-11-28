@@ -40,6 +40,11 @@ fi
 
 echo "#[1;92m${CHECKOUT_DIR}#[0m #[1;91m${REPO}#[0m" | tr '#' '\033'
 
+# Ensure checkout directory exists:
+mkdir -p "$CHECKOUT_DIR"
+
+mount
+
 echo '::group::Git version installed'
 git --version
 echo '::endgroup::'
