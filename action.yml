@@ -4,13 +4,47 @@
 # SPDX-License-Identifier: MIT
 
 name: 'Git checkout'
+
 inputs:
   repo:
+    description: |
+      The repository to check out a revision from. This may be in the form of a repository URL
+      (e.g., https://git.kernel.org/pub/scm/git/git.git) or a GitHub/Forgejo-style
+      user/repository-name pair (e.g., zec/git-checkout) (in which case the current server
+      is assumed). Defaults to the repository the action is run from.
+    required: false
+    default: ${{ github.repository }}
   rev:
+    description: |
+      The specific revision to check out from the repository. This can be a branch/tag name
+      (e.g., 'main', 'v1.0.0'), a full Git ref (e.g., 'refs/heads/main'), or the commit SHA
+      of a specific commit (e.g., e83c5163316f89bfbde7d9ab23ca2e25604af290).
+      Defaults to the SHA of the commit that triggered the action.
+    required: false
+    default: ${{ github.sha }}
   token:
+    description: |
+      Authentication token to use when checking out the repository.
+      Defaults to the workflow's token when `repo` is in the form user/repository;
+      defaults to nothing when `repo` is a URL.
+    required: false
+    default: ''
   directory:
+    description: |
+      The directory the check out should be written into.
+      Defaults to the current working directory.
+    required: false
+    default: ''
+
 runs:
-  using: 'composite'
+  using: composite
   steps:
     - shell: sh
       run: '. "${GITHUB_ACTION_PATH}/main.sh"'
+      env:
+        REPO: ${{ inputs.repository }}
+        REV: ${{ inputs.rev }}
+        TOKEN: ${{ inputs.token }}
+        CHECKOUT_DIR: ${{ inputs.directory }}
+        SERVER_URL: ${{ github.server_url }}
+        WORKFLOW_TOKEN: ${{ github.token }}
