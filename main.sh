@@ -4,8 +4,6 @@
 # Copyright (c) 2026 Zachary Catlin and contributors.
 # SPDX-License-Identifier: MIT
 
-set +e
-
 matches() {
     echo "$1" | egrep -q "$2" ;
 }
@@ -44,9 +42,9 @@ echo '::group::Git version installed'
 git --version
 echo '::endgroup::'
 
-echo '::group::Environment variables'
-env | sort
-echo '::endgroup::'
+#echo '::group::Environment variables'
+#env | sort
+#echo '::endgroup::'
 
 # Ensure checkout directory exists:
 mkdir -p "$CHECKOUT_DIR"
@@ -63,10 +61,32 @@ git config --global --add safe.directory "$CHECKOUT_DIR"
 
 # Use $TOKEN as the authentication for all requests on this server:
 git config set --global "http.${SERVER_URL}.extraHeader" "Authorization: Bearer ${TOKEN}"
+# We're OK with the checkout being in a detached HEAD state:
+git config set --global advice.detachedHead false
 
 echo '::group::$GIT_CONFIG_GLOBAL contents'
 cat "$GIT_CONFIG_GLOBAL"
 echo '::endgroup::'
 
+set +e
+
+# Do the actual checkout:
+printf '::group::Running \033[1mgit clone --depth=1 --revision=%s "%s" "%s"\033[0m\n' "$REV" "$REPO" "$CHECKOUT_DIR"
+echo '::group::.gitconfig contents'
+cat "$GIT_CONFIG_GLOBAL"
+echo '::endgroup::'
+git clone --depth=1 --revision="$REV" "$REPO" "$CHECKOUT_DIR"
+GIT_EXIT_CODE=$?
+echo '::endgroup::'
+
+# Clean up tempfiles:
 rm -f "$GIT_CONFIG_GLOBAL"
-exit 0
+
+if [ 0 = "$GIT_EXIT_CODE" ]
+  printf '\033[1;92mCheckout successful.\033[0m\n'
+then
+else
+  printf '\033[1;91mCheckout failed; `git clone` exited with code %d\033[0m\n' "$GIT_EXIT_CODE"
+fi
+
+exit "$GIT_EXIT_CODE"
