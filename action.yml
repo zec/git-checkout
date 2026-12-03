@@ -35,6 +35,15 @@ inputs:
       Defaults to the current working directory.
     required: false
     default: ''
+  debug_insecure:
+    description: |
+      If set to 'yes, indeed' (the exact string), the action will print out additional
+      information for debugging purposes. This is described as insecure as it's possible
+      that credentials will be displayed in the debug printout.
+
+      This is only intended to be set when troubleshooting this action or invocations thereof.
+    required: false
+    default: ''
 
 runs:
   using: composite
@@ -49,3 +58,4 @@ runs:
         CHECKOUT_DIR: ${{ inputs.directory }}
         SERVER_URL: ${{ github.server_url }}
         WORKFLOW_TOKEN: ${{ github.token }}
+        DEBUG_PRINT: ${{ github.debug_dangerous }}

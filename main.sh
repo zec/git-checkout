@@ -8,9 +8,12 @@ matches() {
     echo "$1" | egrep -q "$2" ;
 }
 
-#echo '::group::Environment variables'
-#env | sort
-#echo '::endgroup::'
+if [ 'yes, indeed' = "$DEBUG_PRINT" ]
+then
+  echo '::group::Environment variables'
+  env
+  echo '::endgroup::'
+fi
 
 echo '::group::Git version installed'
 git --version
@@ -64,9 +67,12 @@ git config set --global "http.${SERVER_URL}.extraHeader" "Authorization: Basic $
 # We're OK with the checkout being in a detached HEAD state:
 git config set --global advice.detachedHead false
 
-#echo '::group::git config contents'
-#cat "$GIT_CONFIG_GLOBAL"
-#echo '::endgroup::'
+if [ 'yes, indeed' = "$DEBUG_PRINT" ]
+then
+  echo '::group::git configuration'
+  cat "$GIT_CONFIG_GLOBAL"
+  echo '::endgroup::'
+fi
 
 set +e
 
