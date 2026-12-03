@@ -21,8 +21,8 @@ if ! matches "$CHECKOUT_DIR" '^/'
 then
   CHECKOUT_DIR="$(pwd)/${CHECKOUT_DIR}"
 fi
-# Remove trailing slashes:
-CHECKOUT_DIR="$(echo "$CHECKOUT_DIR" | sed -e 's:\(//*\)$::')"
+# Remove trailing and multiple slashes:
+CHECKOUT_DIR="$(echo "$CHECKOUT_DIR" | sed -e 's://*$::' -e 's:///*:/:g')"
 
 # Handle things specially if $REPO is in user/repository form:
 if matches "$REPO" '^[^/:]+/[^/:]+$'
@@ -54,7 +54,7 @@ mkdir -p "$CHECKOUT_DIR"
 git config --global --add safe.directory "$CHECKOUT_DIR"
 
 # For this specific checkout, we want to set Git configuration temporarily:
-GIT_CONFIG_GLOBAL="$(mktemp --tmpdir= gitconfigXXXXXX)"
+GIT_CONFIG_GLOBAL="$(mktemp --tmpdir= gitconfig_XXXXXX)"
 export GIT_CONFIG_GLOBAL
 
 git config --global --add safe.directory "$CHECKOUT_DIR"
