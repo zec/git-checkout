@@ -8,6 +8,14 @@ matches() {
     echo "$1" | egrep -q "$2" ;
 }
 
+#echo '::group::Environment variables'
+#env | sort
+#echo '::endgroup::'
+
+echo '::group::Git version installed'
+git --version
+echo '::endgroup::'
+
 # Make CHECKOUT_DIR an absolute path if it isn't already:
 if ! matches "$CHECKOUT_DIR" '^/'
 then
@@ -38,14 +46,6 @@ then
   fi
 fi
 
-echo '::group::Git version installed'
-git --version
-echo '::endgroup::'
-
-#echo '::group::Environment variables'
-#env | sort
-#echo '::endgroup::'
-
 # Ensure checkout directory exists:
 mkdir -p "$CHECKOUT_DIR"
 
@@ -64,9 +64,9 @@ git config set --global "http.${SERVER_URL}.extraHeader" "Authorization: Basic $
 # We're OK with the checkout being in a detached HEAD state:
 git config set --global advice.detachedHead false
 
-echo '::group::.gitconfig contents'
-cat "$GIT_CONFIG_GLOBAL"
-echo '::endgroup::'
+#echo '::group::git config contents'
+#cat "$GIT_CONFIG_GLOBAL"
+#echo '::endgroup::'
 
 set +e
 
